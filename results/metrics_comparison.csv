@@ -1,0 +1,6 @@
+metric,pilot,optimized,evidence_status
+candidates,600,2000,reported
+selected,105,300,reported
+FID,169.13,162.47,reported
+KID,0.157881,0.137965,reported
+feature_diversity,0.121462,0.168812,reported
