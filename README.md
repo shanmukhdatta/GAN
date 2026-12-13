@@ -1,10 +1,14 @@
-# Minor Degree Assignment
+# Minor Degree Assignment — Artificial Intelligence
 
 **Synthetic Image Generation of Aerial Blight-Affected Leaves**
 
 **Submitted by:** Shanmukh Datta (24106027) and Mahak (24106047)  
-**Submitted to:** Dr. Vikas Chauhan, Department of Information Technology  
+**Submitted to:** Dr. Vikas Chauhan  
+**Department:** Information Technology  
+**Minor degree:** Artificial Intelligence  
 **Institute:** NIT Jalandhar
+
+**[Kaggle Dataset — Download Synthetic Images](https://www.kaggle.com/datasets/shanmukhadattaboda/aerial-gan-genearat)**
 
 ## Objective
 
@@ -44,7 +48,6 @@ The selected images are grouped into three types: **mild proxy, moderate proxy a
 
 - [Code and notebooks](code/)
 - [Evaluation results](results/)
-- [Kaggle dataset — synthetic images](https://www.kaggle.com/datasets/shanmukhadattaboda/aerial-gan-genearat)
 - [Experiment report](REPORT.md)
 
 The damage-proxy groups are imbalanced and require manual review.
