@@ -18,4 +18,6 @@ Mild: 196, moderate: 100, severe: 4. These are color-based proxy groups, not val
 
 [Metrics CSV](reported_metrics.csv) · [Evaluation code](../code/optimization/07_evaluation.py)
 
-Original Kaggle images, graphs and raw evaluation files are not yet attached; manual review is pending.
+[Download the synthetic image dataset on Kaggle](https://www.kaggle.com/datasets/shanmukhadattaboda/aerial-gan-genearat).
+
+Original evaluation graphs and raw metrics are not attached here; manual review is pending.
