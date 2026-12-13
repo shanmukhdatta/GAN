@@ -32,6 +32,7 @@ Reported values; original Kaggle outputs are not yet attached.
 
 - [Code and notebooks](code/)
 - [Evaluation results](results/)
+- [Kaggle dataset — generated images and results](https://www.kaggle.com/datasets/shanmukhadattaboda/aerial-gan-genearation)
 - [Experiment report](REPORT.md)
 
 The damage-proxy groups are imbalanced and require manual review.
