@@ -14,6 +14,8 @@ Data preprocessing → GAN training → image generation → quality screening �
 
 The dataset contains 560 real images (448 training and 112 reference). Images are resized to 256 × 256.
 
+Images were selected by removing near-blank and duplicate samples, then choosing diverse candidates across color-based damage-proxy groups.
+
 ## Final results
 
 | Metric | Value |
