@@ -1,0 +1,13 @@
+metric,value,evidence_status
+original_images,560,reported
+training_images,448,reported
+reference_images,112,reported
+training_minutes,326,reported
+candidate_images,2000,reported
+selected_images,300,reported
+FID,162.47,reported
+KID,0.137965,reported
+feature_diversity,0.168812,reported
+mild_proxy,196,reported
+moderate_proxy,100,reported
+severe_proxy,4,reported
