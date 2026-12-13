@@ -1,0 +1,23 @@
+{
+  "training": [
+    "01_configuration.py",
+    "02_dataset_acquisition.py",
+    "03_preprocessing.py",
+    "04_gan_setup.py",
+    "05_smoke_test.py",
+    "06_training.py",
+    "07_generation.py",
+    "08_evaluation.py",
+    "09_export_results.py"
+  ],
+  "optimization": [
+    "01_configuration.py",
+    "02_recover_pilot.py",
+    "03_load_models.py",
+    "04_quality_reference.py",
+    "05_truncation_ablation.py",
+    "06_diverse_selection.py",
+    "07_evaluation.py",
+    "08_export_results.py"
+  ]
+}

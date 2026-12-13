@@ -5,7 +5,7 @@ Minor degree project | Shanmukh Datta | NIT Jalandhar
 Generate synthetic aerial blight leaf images using StyleGAN2-ADA transfer learning with a limited real dataset, then investigate truncation and diversity-aware selection without retraining.
 
 ## Repository
-- [Code](code/): training and optimization notebooks.
+- [Code](code/README.md): modular Python training and optimization stages, execution runner, and original notebooks.
 - [Results](results/): reported metrics and reconstructed graphs.
 - [Report](REPORT.md): methodology, outcomes and limitations.
 
