@@ -2,7 +2,9 @@
 
 **Synthetic Image Generation of Aerial Blight-Affected Leaves**
 
-Shanmukh Datta | NIT Jalandhar
+**Submitted by:** Shanmukh Datta (24106027) and Mahak (24106047)  
+**Submitted to:** Dr. Vikas Chauhan, Department of Information Technology  
+**Institute:** NIT Jalandhar
 
 ## Objective
 
