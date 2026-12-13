@@ -26,13 +26,13 @@ Images were selected by removing near-blank and duplicate samples, then choosing
 | KID | 0.137965 |
 | Feature diversity | 0.168812 |
 
-Reported values; original Kaggle outputs are not yet attached.
+Reported values; synthetic images are shared separately on Kaggle.
 
 ## Files
 
 - [Code and notebooks](code/)
 - [Evaluation results](results/)
-- [Kaggle dataset — generated images and results](https://www.kaggle.com/datasets/shanmukhadattaboda/aerial-gan-genearation)
+- [Kaggle dataset — synthetic images](https://www.kaggle.com/datasets/shanmukhadattaboda/aerial-gan-genearat)
 - [Experiment report](REPORT.md)
 
 The damage-proxy groups are imbalanced and require manual review.
