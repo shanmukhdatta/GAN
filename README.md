@@ -12,14 +12,14 @@ Generate synthetic aerial blight leaf images using StyleGAN2-ADA transfer learni
 ## Method
 560 real images → 448 training / 112 reference → 256px StyleGAN2-ADA fine-tuning (LSUN-Dog pretrained checkpoint) → pilot screening → paired truncation ablation (0.70, 0.85, 1.00, 1.10) → proxy-stratified diversity-aware selection → matched-size FID/KID evaluation.
 
-## Reported outcomes
-| Measure | Pilot | Optimized |
-|---|---:|---:|
-| Candidates | 600 | 2,000 |
-| Selected | 105 | 300 |
-| FID | 169.13 | 162.47 |
-| KID | 0.157881 | 0.137965 |
-| Feature diversity | 0.121462 | 0.168812 |
+## Final reported results
+| Measure | Value |
+|---|---:|
+| Generated candidates | 2,000 |
+| Selected synthetic images | 300 |
+| FID | 162.47 |
+| KID | 0.137965 |
+| Feature diversity | 0.168812 |
 
 Training duration reported: 5 h 26 min. Values are transcribed from prior experiment discussion, not independently reconciled with the raw archives.
 
