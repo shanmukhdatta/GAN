@@ -1,113 +1,21 @@
-# Evaluation Results
+# Results
 
-This directory documents the final selected synthetic dataset for the Minor Degree Assignment. The reported results are transcribed from the experiment discussion and are not independently verified against the original Kaggle archive.
+300 synthetic images were selected from 2,000 candidates.
 
-## 1. Final results
+| Metric | Reported value | Meaning |
+|---|---:|---|
+| FID | 162.47 | Real–synthetic feature distribution distance |
+| KID | 0.137965 | Kernel-based distribution discrepancy |
+| Feature diversity | 0.168812 | Mean pairwise cosine distance |
 
-| Measure | Reported value |
-|---|---:|
-| Real training images | 448 |
-| Real reference images | 112 |
-| Final candidate pool | 2,000 |
-| Selected images | 300 |
-| Selection fraction (derived) | 15% |
-| Fréchet Inception Distance (FID) | 162.47 |
-| Kernel Inception Distance (KID, unscaled) | 0.137965 |
-| Feature diversity (mean cosine distance) | 0.168812 |
+Lower FID and KID indicate closer distributions. Diversity measures variation, not image quality. Evaluation uses Inception-v3 features.
 
-[Reported metrics CSV](reported_metrics.csv)
+## Image distribution
 
-## 2. Evaluation protocol
+![Reported damage-proxy distribution](graphs/proxy_distribution.svg)
 
-The evaluation uses 2,048-dimensional Inception-v3 features from torch-fidelity. The reference images are not used to rank truncation settings or select candidates. After selection, FID and KID compare randomly sampled equal-size feature sets using shared reference indices across comparisons. The configured maximum sample size is 100 per distribution, with five repeats; the actual matched sample size and standard deviations must be read from the original `evaluation/metrics.csv`. The earlier reference set is reused, so this is exploratory rather than independent validation.
+Mild: 196, moderate: 100, severe: 4. These are color-based proxy groups, not validated disease severity labels. The graph is reconstructed from reported counts.
 
-Implementation: [feature extraction and metric functions](../code/optimization/04_quality_reference.py) and [evaluation stage](../code/optimization/07_evaluation.py).
+[Metrics CSV](reported_metrics.csv) · [Evaluation code](../code/optimization/07_evaluation.py)
 
-## 3. Distance and similarity measures
-
-### 3.1 Fréchet Inception Distance (FID)
-
-FID measures how far the real and synthetic feature distributions differ in their means and covariance matrices.
-
-**Formula:**
-
-$$
-\\mathrm{FID}=\\|\\mu_r-\\mu_s\\|_2^2+\\mathrm{Tr}\\left(\\Sigma_r+\\Sigma_s-2(\\Sigma_r^{1/2}\\Sigma_s\\Sigma_r^{1/2})^{1/2}\\right)
-$$
-
-The code evaluates the equivalent low-rank covariance expression using singular values. Smaller FID indicates closer feature distributions under the same evaluation setup. The reported value is **162.47**. FID is not an accuracy percentage, and small-sample estimates are biased.
-
-### 3.2 Kernel Inception Distance (KID)
-
-KID is the unbiased estimate of squared maximum mean discrepancy (MMD) between real and synthetic Inception features. The implementation uses the cubic polynomial kernel:
-
-$$
-k(x,y)=\\left(1+\\frac{x^\\top y}{d}\\right)^3,\\quad d=2048
-$$
-
-$$
-\\widehat{\\mathrm{MMD}}^2=\\frac{\\sum_{i\\ne j}k(x_i,x_j)}{n(n-1)}+\\frac{\\sum_{i\\ne j}k(y_i,y_j)}{m(m-1)}-\\frac{2\\sum_{i,j}k(x_i,y_j)}{nm}
-$$
-
-Smaller KID indicates more similar feature distributions. The reported value is **0.137965**, without multiplication by 1,000. The unbiased estimator can be slightly negative; KID is not a percentage.
-
-### 3.3 Feature diversity (cosine distance)
-
-The code L2-normalizes Inception features and computes the average pairwise cosine distance between different images:
-
-$$
-D=\\frac{1}{N(N-1)}\\sum_{i\\ne j}\\left(1-\\frac{f_i^\\top f_j}{\\|f_i\\|_2\\|f_j\\|_2}\\right)
-$$
-
-The reported value is **0.168812**. A larger value reflects greater average variation in this feature space, but does not guarantee visual realism or biological validity.
-
-### 3.4 Nearest-training-image cosine similarity
-
-For each synthetic image, the maximum cosine similarity to the training feature bank is computed. The code reports the mean and 95th percentile and records nearest training-image pairs. High similarity flags potential memorization for visual inspection; it is not definitive proof of copying. Numeric outputs are not currently available.
-
-### 3.5 Thumbnail mean absolute error (MAE) and exact duplicates
-
-Each RGB image is resized to 32 × 32 and normalized to [0,1]. The mean absolute pixel difference across the 3,072 thumbnail components is computed against training images and selected candidates. Candidates below the threshold **0.008** are excluded by the corresponding near-copy check. SHA-256 RGB hashes detect exact pixel duplicates. This is a heuristic, not a guarantee of novelty. Actual duplicate counts and minimum separation require the original quality report.
-
-## 4. Damage-proxy coverage
-
-| Relative group | Reported images | Share |
-|---|---:|---:|
-| Mild proxy | 196 | 65.33% |
-| Moderate proxy | 100 | 33.33% |
-| Severe proxy | 4 | 1.33% |
-
-![Final proxy-group distribution](graphs/proxy_distribution.svg)
-
-This plot is reconstructed from the reported counts. The groups are based on training-derived terciles of non-green foreground fraction, not human-annotated lesion severity. The intended 100-per-group quota was not met. Reaching 300 selected candidates does not imply successful balanced generation.
-
-## 5. Original result files and visual evidence
-
-The final notebook is designed to export `Aerial_Blight_Optimized_Submission.zip`. The following are generated by the actual run; they are listed for verification, not represented as already present in GitHub.
-
-| Expected archive path | Contents |
-|---|---|
-| `dataset/synthetic/` | Final selected synthetic images |
-| `evaluation/metrics.csv` | FID, KID, diversity, matched sample size and other feature statistics |
-| `evaluation/comparison.csv` | Supporting experimental evaluation table |
-| `evaluation/truncation_ablation.csv` | Sampling-setting evaluation |
-| `evaluation/nearest_neighbors.csv` | Nearest training image similarities |
-| `evaluation/quality_report.json` | Duplicate checks, selection count and balance status |
-| `graphs/PCA_comparison.png` | Common PCA feature projection |
-| `graphs/group_coverage.png` | Relative damage-proxy group distribution |
-| `graphs/color_proxy_comparison.png` | Foreground and non-green color distributions |
-| `graphs/metric_comparison.png` | Original metric plots |
-| `graphs/truncation_paired_grid.png` | Same latent seeds across truncation values |
-| `graphs/truncation_ablation.png` | Sampling-setting analysis |
-| `graphs/nearest_training_pairs.png` | Visual inspection of nearest synthetic/real pairs |
-| `graphs/manual_review_sheets/` | Visual review sheets |
-| `generation_manifest.csv` | Image generation and selection records |
-| `experiment_config.json` | Configuration and checkpoint provenance |
-| `results_summary.txt` | Run summary |
-| `status.txt` | Automated completion status |
-
-The [image directory](images/) is awaiting the original generated pictures. A private Kaggle Dataset can hold the full authorized output archive; the dataset link is not yet available.
-
-## 6. Interpretation
-
-The reported final selection reached 300 images but is imbalanced. The feature distances quantify exploratory distribution similarity and diversity, not validated agricultural usefulness. Leaf-level independence and manual review are pending. No downstream classification benefit is claimed. Share original images and model checkpoints only with appropriate authorization and license compliance.
+Original Kaggle images, graphs and raw evaluation files are not yet attached; manual review is pending.
